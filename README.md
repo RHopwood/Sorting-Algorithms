@@ -1,5 +1,7 @@
 # Sorting Algorithms
 
+Last updated: 2026-11-30
+
 An Avalonia MVVM app for exploring how sorting algorithms work. Enter up to 30 whole numbers, choose an algorithm, and step through the comparisons and array writes. The highlighted bars show the values involved in each step.
 
 ## Run
