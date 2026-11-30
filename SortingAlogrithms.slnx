@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="SortingAlogrithms/SortingAlogrithms.csproj" />
+  <Project Path="SortingAlogrithms.Tests/SortingAlogrithms.Tests.csproj" />
+</Solution>

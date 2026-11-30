@@ -1,0 +1,92 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:SortingAlogrithms.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="650"
+        x:Class="SortingAlogrithms.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="Sorting Algorithms"
+        Width="900"
+        Height="650"
+        MinWidth="700"
+        MinHeight="560">
+
+    <Design.DataContext>
+        <vm:MainViewModel />
+    </Design.DataContext>
+
+    <ScrollViewer>
+        <StackPanel Margin="28" Spacing="18">
+            <StackPanel Spacing="4">
+                <TextBlock FontSize="28" FontWeight="Bold" Text="Sorting algorithms" />
+                <TextBlock Opacity="0.75" Text="Explore how different algorithms arrange the same numbers." />
+            </StackPanel>
+
+            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="8">
+                <TextBox Grid.Row="0" Grid.Column="0"
+                         PlaceholderText="Numbers separated by commas or spaces"
+                         Text="{Binding InputValues}" />
+                <Button Grid.Row="0" Grid.Column="1"
+                        Content="Random numbers"
+                        Command="{Binding GenerateRandomCommand}" />
+                <ComboBox Grid.Row="1" Grid.Column="0"
+                          ItemsSource="{Binding Algorithms}"
+                          SelectedItem="{Binding SelectedAlgorithm}"
+                          DisplayMemberBinding="{Binding Name}" />
+                <Button Grid.Row="1" Grid.Column="1"
+                        Content="Run sort"
+                        Command="{Binding RunSortCommand}" />
+            </Grid>
+
+            <Border Padding="16" CornerRadius="8" Background="#18000000">
+                <StackPanel Spacing="14">
+                    <TextBlock FontSize="16" FontWeight="SemiBold" Text="Current arrangement" />
+                    <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                        <ItemsControl ItemsSource="{Binding Bars}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <StackPanel Orientation="Horizontal" Spacing="8" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:SortBar">
+                                    <StackPanel Width="32" VerticalAlignment="Bottom" Spacing="4">
+                                        <TextBlock HorizontalAlignment="Center" Text="{Binding Value}" />
+                                        <Border Height="{Binding Height}"
+                                                CornerRadius="4,4,0,0"
+                                                Background="{Binding BarBrush}" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                    <TextBlock Text="{Binding StepDescription}" TextWrapping="Wrap" />
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                        <Button Grid.Column="0"
+                                Content="Previous"
+                                Command="{Binding PreviousStepCommand}"
+                                IsEnabled="{Binding CanGoToPreviousStep}" />
+                        <TextBlock Grid.Column="1"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   Text="{Binding ProgressText}" />
+                        <Button Grid.Column="2"
+                                Content="Next"
+                                Command="{Binding NextStepCommand}"
+                                IsEnabled="{Binding CanGoToNextStep}" />
+                    </Grid>
+                    <TextBlock FontWeight="SemiBold" Text="{Binding MetricsText}" />
+                </StackPanel>
+            </Border>
+
+            <StackPanel Spacing="6">
+                <TextBlock FontSize="16" FontWeight="SemiBold" Text="About this algorithm" />
+                <TextBlock Text="{Binding AlgorithmDetails}" TextWrapping="Wrap" />
+                <TextBlock Opacity="0.7" Text="{Binding StatusMessage}" TextWrapping="Wrap" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+
+</Window>
